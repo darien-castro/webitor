@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <link rel="stylesheet" href="style.css">
+<body>
+  <div class="centerDiv">
+  <button onclick="doSet()">Set to 10</button>
+  <button onclick="doIncrement()">Increment</button>
+  <pre id="out" class="CenterScreen"></pre>
+  </div>
+
+  <script>
+    const out = (v) => {
+      document.getElementById("out").textContent = JSON.stringify(v, null, 2);
+    };
+
+    async function doSet() {
+      const val = await window.state_set_val(10);
+      out({ count: val });
+    }
+
+    async function doIncrement() {
+      const val = await window.state_increment();
+      out({ count: val });
+    }
+  </script>
+</body>
+</html>
